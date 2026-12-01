@@ -8,8 +8,8 @@ numbers are the fight cards in [`../card/`](../card/); everything here is suppor
 - [`harness.py`](harness.py) imports the kit's own `make_dataset`, `run_team` and `grade` from
   `fightnight/`, and sends the same chat requests straight to Ollama instead of through Otari, with a 900 s
   request timeout (the official fight uses 120 s).
-  It ran on a small CPU-only machine (Intel N100, 4 cores, no GPU) so the laptop stayed
-  free; that is why the seconds are large. Stock and team always ran on the same seed, rows
+  It ran on a small mini PC (Intel N100, 4 cores; Ollama reported CPU-only inference) so the
+  laptop stayed free; that is why the seconds (wall time per run) are large. Stock and team always ran on the same seed, rows
   (50) and preset (medium).
 - Run it from the root of a kit clone:
   `uv run python notes/harness.py --team team.yml --team notes/variants/teams/x_gate_full3_b1.yml --seeds 777,12345 --rows 50 --out results.jsonl`
@@ -29,7 +29,9 @@ numbers are the fight cards in [`../card/`](../card/); everything here is suppor
 | Category synonym table and note phrases | 2026 | +39.2 → +40.2 | 0 → 1 |
 
 The final team on seeds it was tuned on (2026, 4242, 12345, 777, 101): +40.2, +30.1, +54.4,
-+30.5, +23.2. On seeds it had never seen (1 to 5): +26.0, +21.1, +23.7, +34.3, +45.0.
++30.5, +23.2. With the team frozen, on seeds not used for tuning (1 to 5): +26.0, +21.1, +23.7, +34.3, +45.0
+(seeds 2 to 5 alone: mean +31.0; seed 1 is the seed of the kit's public 20-row sample, which both
+teams see).
 
 ## Every run, in order
 
