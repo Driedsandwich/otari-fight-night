@@ -41,6 +41,8 @@ flowchart LR
   keeps one copy"] -.- out
 ```
 
+**Reading the card.** The line "Real rows a model tried to delete (refused)" is large for my team by design: the gate flags every row, and the referee refuses the flag on each unique row and keeps it. The clean stage adds a few more refused flags (its prompt still carries a rule for duplicates inside a batch). A refused flag costs no cell.
+
 **Which stage made the difference.** I changed one thing at a time and kept every run. These runs use a small development harness that calls the referee's own dataset, pipeline and grader functions and sends the same requests to Ollama directly (CPU-only machine, so a 900 s request timeout instead of the official 120 s; same seeds for stock and team). The official numbers are the fight cards in section 1; every development run, with its team file and prompts, is in [`notes/`](notes/).
 
 | Change (one at a time) | Seed | Delta vs stock before → after | Broken cells |
