@@ -1,6 +1,6 @@
 # route-and-repair: one small model, the referee's own drop rule, and one row per repair request.
 #   gate   (10 rows per request) marks every row "drop". The referee removes only junk and extra
-#          copies of an id and always keeps the last copy, so this is a safe duplicate pass.
+#          copies of an id and always keeps one copy, so this is a safe duplicate pass.
 #   split  sends rows with an empty id to junk, everything else to clean.
 #   junk   (20 rows per request) marks the empty-id rows "drop".
 #   clean  (one row per request) returns the whole row, cleaned with the generator's public

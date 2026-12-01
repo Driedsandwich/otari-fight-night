@@ -2,7 +2,7 @@
 directly (no Otari). For tuning only; real fight cards come from `make fight` on the kit.
 
 Run from the kit clone root (so data/sample.csv resolves):
-  python harness.py --team team.yml --team teams/x.yml --seeds 11,22,33 --rows 50 --out results.jsonl
+  uv run python notes/harness.py --team team.yml --team teams/x.yml --seeds 11,22,33 --rows 50 --out results.jsonl
 Stock results are cached per (seed, rows, preset) in stock_cache.json next to --out.
 """
 from __future__ import annotations

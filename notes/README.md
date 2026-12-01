@@ -6,12 +6,13 @@ numbers are the fight cards in [`../card/`](../card/); everything here is suppor
 ## How these runs were made
 
 - [`harness.py`](harness.py) imports the kit's own `make_dataset`, `run_team` and `grade` from
-  `fightnight/`, and sends the same chat requests straight to Ollama instead of through Otari.
+  `fightnight/`, and sends the same chat requests straight to Ollama instead of through Otari, with a 900 s
+  request timeout (the official fight uses 120 s).
   It ran on a small CPU-only machine (Intel N100, 4 cores, no GPU) so the laptop stayed
   free; that is why the seconds are large. Stock and team always ran on the same seed, rows
   (50) and preset (medium).
 - Run it from the root of a kit clone:
-  `python harness.py --team team.yml --team notes/variants/teams/x_gate_full3_b1.yml --seeds 777,12345 --rows 50 --out results.jsonl`
+  `uv run python notes/harness.py --team team.yml --team notes/variants/teams/x_gate_full3_b1.yml --seeds 777,12345 --rows 50 --out results.jsonl`
 - [`runs.jsonl`](runs.jsonl) has every run, including per-column and per-stage numbers.
 - [`variants/`](variants/) holds each team file and prompt in its last version. The submitted
   team is `x_gate10_route_full5_b1` under its final name: the same stages and batch sizes,
