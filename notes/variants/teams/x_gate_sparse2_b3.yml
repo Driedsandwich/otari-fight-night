@@ -1,0 +1,12 @@
+name: x-gate-sparse2-b3
+stages:
+  - name: gate
+    type: map
+    model: qwen2.5:3b
+    batch: 20
+    prompt: ../prompts/x_gate.md
+  - name: clean
+    type: map
+    model: qwen2.5:3b
+    batch: 3
+    prompt: ../prompts/x_sparse2.md

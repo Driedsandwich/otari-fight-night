@@ -1,0 +1,7 @@
+name: x-full-b5
+stages:
+  - name: clean
+    type: map
+    model: qwen2.5:3b
+    batch: 5
+    prompt: ../prompts/x_full.md

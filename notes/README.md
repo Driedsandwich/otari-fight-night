@@ -1,0 +1,70 @@
+# Development runs behind route-and-repair
+
+These are the tuning runs behind the write-up in [SUBMISSION.md](../SUBMISSION.md). The official
+numbers are the fight cards in [`../card/`](../card/); everything here is supporting evidence.
+
+## How these runs were made
+
+- [`harness.py`](harness.py) imports the kit's own `make_dataset`, `run_team` and `grade` from
+  `fightnight/`, and sends the same chat requests straight to Ollama instead of through Otari.
+  It ran on a small CPU-only machine (Intel N100, 4 cores, no GPU) so the laptop stayed
+  free; that is why the seconds are large. Stock and team always ran on the same seed, rows
+  (50) and preset (medium).
+- Run it from the root of a kit clone:
+  `python harness.py --team team.yml --team notes/variants/teams/x_gate_full3_b1.yml --seeds 777,12345 --rows 50 --out results.jsonl`
+- [`runs.jsonl`](runs.jsonl) has every run, including per-column and per-stage numbers.
+- [`variants/`](variants/) holds each team file and prompt in its last version. The submitted
+  team is `x_gate10_route_full5_b1` under its final name: the same stages and batch sizes,
+  and its three prompts are byte-identical to `gate.md`, `junk.md` and `clean.md`.
+
+## The steps that mattered
+
+| Change (one at a time) | Seed | Delta before → after | Broken cells |
+|---|---|---|---|
+| Sparse answers, batch 5 → batch 1 | 777 | +8.2 → −29.5 | 6 → 2 |
+| Full-row answers at batch 1 | 777 | −29.5 → +16.4 | 2 → 1 |
+| Case examples in the clean prompt | 777 / 12345 | +16.4 → +21.1 / +22.3 → +28.4 | 1 → 0 / 15 → 15 |
+| Route empty ids to junk | 12345 | +28.4 → +48.2 | 15 → 0 |
+| Category synonym table and note phrases | 2026 | +39.2 → +40.2 | 0 → 1 |
+
+The final team on seeds it was tuned on (2026, 4242, 12345, 777, 101): +40.2, +30.1, +54.4,
++30.5, +23.2. On seeds it had never seen (1 to 5): +26.0, +21.1, +23.7, +34.3, +45.0.
+
+## Every run, in order
+
+| # | Team | Stages | Seed | Stock | Team | Delta | Broken | Seconds | Requests |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | [`x_full_b5`](variants/teams/x_full_b5.yml) | clean b5 `x_full.md` | 101 | 58.5% | 42.7% | -15.8 | 4 | 1629 | 12 |
+| 2 | [`x_sparse_b5`](variants/teams/x_sparse_b5.yml) | clean b5 `x_sparse.md` | 101 | 58.5% | 58.5% | +0.0 | 4 | 616 | 12 |
+| 3 | [`x_gate_sparse_b5`](variants/teams/x_gate_sparse_b5.yml) | gate b20 `x_gate.md` → clean b5 `x_sparse.md` | 101 | 58.5% | 65.9% | +7.4 | 4 | 2458 | 13 |
+| 4 | [`x_gate_two_pass`](variants/teams/x_gate_two_pass.yml) | gate b20 `x_gate.md` → dates_amounts b5 `x_pass1.md` → vendor_category_note b5 `x_pass2.md` | 12345 | 40.7% | 42.0% | +1.3 | 22 | 1761 | 25 |
+| 5 | [`x_gate_sparse_b5`](variants/teams/x_gate_sparse_b5.yml) | gate b20 `x_gate.md` → clean b5 `x_sparse.md` | 12345 | 40.7% | 64.2% | +23.5 | 2 | 955 | 14 |
+| 6 | [`x_gate_sparse_b5_1p5`](variants/teams/x_gate_sparse_b5_1p5.yml) | gate b20 `x_gate.md` → clean b5 `x_sparse.md` | 12345 | 40.7% | 44.4% | +3.7 | 7 | 417 | 14 |
+| 7 | [`x_gate_sparse_b5`](variants/teams/x_gate_sparse_b5.yml) | gate b20 `x_gate.md` → clean b5 `x_sparse.md` | 777 | 67.1% | 61.2% | -5.9 | 6 | 1185 | 13 |
+| 8 | [`x_gate_sparse2_b5`](variants/teams/x_gate_sparse2_b5.yml) | gate b20 `x_gate.md` → clean b5 `x_sparse2.md` | 777 | 67.1% | 75.3% | +8.2 | 6 | 1059 | 13 |
+| 9 | [`x_gate_sparse2_b5`](variants/teams/x_gate_sparse2_b5.yml) | gate b20 `x_gate.md` → clean b5 `x_sparse2.md` | 12345 | 40.7% | 58.0% | +17.3 | 9 | 1136 | 14 |
+| 10 | [`x_gate_sparse2_b5`](variants/teams/x_gate_sparse2_b5.yml) | gate b20 `x_gate.md` → clean b5 `x_sparse2.md` | 101 | 58.5% | 75.6% | +17.1 | 8 | 1159 | 13 |
+| 11 | [`x_gate_sparse2_b1`](variants/teams/x_gate_sparse2_b1.yml) | gate b20 `x_gate.md` → clean b1 `x_sparse2.md` | 777 | 67.1% | 37.6% | -29.5 | 2 | 935 | 53 |
+| 12 | [`x_gate_sparse2_b3`](variants/teams/x_gate_sparse2_b3.yml) | gate b20 `x_gate.md` → clean b3 `x_sparse2.md` | 777 | 67.1% | 65.9% | -1.2 | 4 | 999 | 20 |
+| 13 | [`x_gate_full2_b1`](variants/teams/x_gate_full2_b1.yml) | gate b20 `x_gate.md` → clean b1 `x_full2.md` | 777 | 67.1% | 83.5% | +16.4 | 1 | 1160 | 53 |
+| 14 | [`x_gate_full2_b1`](variants/teams/x_gate_full2_b1.yml) | gate b20 `x_gate.md` → clean b1 `x_full2.md` | 12345 | 40.7% | 63.0% | +22.3 | 15 | 1331 | 56 |
+| 15 | [`x_gate_sparse2_b3`](variants/teams/x_gate_sparse2_b3.yml) | gate b20 `x_gate.md` → clean b3 `x_sparse2.md` | 12345 | 40.7% | 71.6% | +30.9 | 2 | 1222 | 21 |
+| 16 | [`x_gate_full3_b1`](variants/teams/x_gate_full3_b1.yml) | gate b20 `x_gate.md` → clean b1 `x_full3.md` | 777 | 67.1% | 88.2% | +21.1 | 0 | 1341 | 53 |
+| 17 | [`x_gate_full2_b1_vc`](variants/teams/x_gate_full2_b1_vc.yml) | gate b20 `x_gate.md` → clean b1 `x_full2.md` → vendor_category b1 `x_vc.md` | 777 | 67.1% | 67.1% | +0.0 | 11 | 1739 | 103 |
+| 18 | [`x_gate_full3_b1`](variants/teams/x_gate_full3_b1.yml) | gate b20 `x_gate.md` → clean b1 `x_full3.md` | 12345 | 40.7% | 69.1% | +28.4 | 15 | 1194 | 56 |
+| 19 | [`x_gate_route_full3_b1`](variants/teams/x_gate_route_full3_b1.yml) | gate b20 `x_gate.md` → split (route on `id`) → junk b20 `x_junk.md` → clean b1 `x_full3.md` | 12345 | 40.7% | 88.9% | +48.2 | 0 | 1323 | 54 |
+| 20 | [`x_gate_route_full3_b1`](variants/teams/x_gate_route_full3_b1.yml) | gate b20 `x_gate.md` → split (route on `id`) → junk b20 `x_junk.md` → clean b1 `x_full3.md` | 101 | 58.5% | 86.6% | +28.1 | 1 | 2440 | 53 |
+| 21 | [`x_gate_route_full3_b1`](variants/teams/x_gate_route_full3_b1.yml) | gate b20 `x_gate.md` → split (route on `id`) → junk b20 `x_junk.md` → clean b1 `x_full3.md` | 777 | 67.1% | 88.2% | +21.1 | 0 | 3334 | 58 |
+| 22 | [`x_route_full4_b1`](variants/teams/x_route_full4_b1.yml) | split (route on `id`) → junk b20 `x_junk.md` → clean b1 `x_full4.md` | 2026 | 49.0% | 78.4% | +29.4 | 0 | 846 | 59 |
+| 23 | [`x_gate10_route_full3_b1`](variants/teams/x_gate10_route_full3_b1.yml) | gate b10 `x_gate.md` → split (route on `id`) → junk b20 `x_junk.md` → clean b1 `x_full3.md` | 2026 | 49.0% | 88.2% | +39.2 | 0 | 1222 | 56 |
+| 24 | [`x_gate_route_full3_b1`](variants/teams/x_gate_route_full3_b1.yml) | gate b20 `x_gate.md` → split (route on `id`) → junk b20 `x_junk.md` → clean b1 `x_full3.md` | 2026 | 49.0% | 85.3% | +36.3 | 0 | 1215 | 53 |
+| 25 | [`x_gate10_route_full5_b1`](variants/teams/x_gate10_route_full5_b1.yml) | gate b10 `x_gate.md` → split (route on `id`) → junk b20 `x_junk.md` → clean b1 `x_full5.md` | 2026 | 49.0% | 89.2% | +40.2 | 1 | 1159 | 56 |
+| 26 | [`x_gate10_route_full5_b1`](variants/teams/x_gate10_route_full5_b1.yml) | gate b10 `x_gate.md` → split (route on `id`) → junk b20 `x_junk.md` → clean b1 `x_full5.md` | 4242 | 55.9% | 86.0% | +30.1 | 0 | 1192 | 56 |
+| 27 | [`x_gate10_route_full5_b1`](variants/teams/x_gate10_route_full5_b1.yml) | gate b10 `x_gate.md` → split (route on `id`) → junk b20 `x_junk.md` → clean b1 `x_full5.md` | 12345 | 40.7% | 95.1% | +54.4 | 0 | 1130 | 56 |
+| 28 | [`x_gate10_route_full5_b1`](variants/teams/x_gate10_route_full5_b1.yml) | gate b10 `x_gate.md` → split (route on `id`) → junk b20 `x_junk.md` → clean b1 `x_full5.md` | 777 | 67.1% | 97.6% | +30.5 | 0 | 1190 | 56 |
+| 29 | [`x_gate10_route_full5_b1`](variants/teams/x_gate10_route_full5_b1.yml) | gate b10 `x_gate.md` → split (route on `id`) → junk b20 `x_junk.md` → clean b1 `x_full5.md` | 101 | 58.5% | 81.7% | +23.2 | 3 | 1209 | 56 |
+| 30 | **route-and-repair** (`../team.yml`) | gate b10 `gate.md` → split (route on `id`) → junk b20 `junk.md` → clean b1 `clean.md` | 1 | 64.4% | 90.4% | +26.0 | 0 | 1193 | 56 |
+| 31 | **route-and-repair** (`../team.yml`) | gate b10 `gate.md` → split (route on `id`) → junk b20 `junk.md` → clean b1 `clean.md` | 2 | 71.1% | 92.2% | +21.1 | 0 | 1212 | 57 |
+| 32 | **route-and-repair** (`../team.yml`) | gate b10 `gate.md` → split (route on `id`) → junk b20 `junk.md` → clean b1 `clean.md` | 3 | 63.9% | 87.6% | +23.7 | 4 | 1192 | 56 |
+| 33 | **route-and-repair** (`../team.yml`) | gate b10 `gate.md` → split (route on `id`) → junk b20 `junk.md` → clean b1 `clean.md` | 4 | 56.6% | 90.9% | +34.3 | 1 | 1195 | 56 |
+| 34 | **route-and-repair** (`../team.yml`) | gate b10 `gate.md` → split (route on `id`) → junk b20 `junk.md` → clean b1 `clean.md` | 5 | 47.3% | 92.3% | +45.0 | 1 | 1241 | 57 |

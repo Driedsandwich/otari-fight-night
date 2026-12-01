@@ -1,0 +1,23 @@
+name: x-gate10-route-full5-b1
+stages:
+  - name: gate
+    type: map
+    model: qwen2.5:3b
+    batch: 10
+    prompt: ../prompts/x_gate.md
+  - name: split
+    type: route
+    by: id
+    to:
+      "": junk
+      "*": clean
+  - name: junk
+    type: map
+    model: qwen2.5:3b
+    batch: 20
+    prompt: ../prompts/x_junk.md
+  - name: clean
+    type: map
+    model: qwen2.5:3b
+    batch: 1
+    prompt: ../prompts/x_full5.md

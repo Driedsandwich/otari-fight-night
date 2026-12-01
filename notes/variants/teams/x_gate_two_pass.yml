@@ -1,0 +1,17 @@
+name: x-gate-two-pass
+stages:
+  - name: gate
+    type: map
+    model: qwen2.5:3b
+    batch: 20
+    prompt: ../prompts/x_gate.md
+  - name: dates_amounts
+    type: map
+    model: qwen2.5:3b
+    batch: 5
+    prompt: ../prompts/x_pass1.md
+  - name: vendor_category_note
+    type: map
+    model: qwen2.5:3b
+    batch: 5
+    prompt: ../prompts/x_pass2.md

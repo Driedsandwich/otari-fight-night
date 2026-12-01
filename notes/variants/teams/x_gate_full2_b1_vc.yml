@@ -1,0 +1,17 @@
+name: x-gate-full2-b1-vc
+stages:
+  - name: gate
+    type: map
+    model: qwen2.5:3b
+    batch: 20
+    prompt: ../prompts/x_gate.md
+  - name: clean
+    type: map
+    model: qwen2.5:3b
+    batch: 1
+    prompt: ../prompts/x_full2.md
+  - name: vendor_category
+    type: map
+    model: qwen2.5:3b
+    batch: 1
+    prompt: ../prompts/x_vc.md

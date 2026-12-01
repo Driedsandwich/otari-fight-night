@@ -1,5 +1,15 @@
 # Otari Fight Night
 
+> **My entry: route-and-repair.** One `qwen2.5:3b` (1.93 GB) in four stages. A gate hands duplicates to the referee's own drop rule, a route sends empty-id rows to a junk stage, and a clean stage repairs one row per request and returns the whole row. On the official card it beats stock by **[[CARD_DELTA]] points** on seed 12345 and by [[CARD2_DELTA]] on seed 1470, with 100% of requests served locally.
+>
+> - Team: [`team.yml`](team.yml) with [`prompts/gate.md`](prompts/gate.md), [`prompts/junk.md`](prompts/junk.md) and [`prompts/clean.md`](prompts/clean.md)
+> - Write-up, fight card and feedback: [SUBMISSION.md](SUBMISSION.md)
+> - Card files and the per-request log of the scored fights: [`card/`](card/)
+> - Every development run, with its team file and prompts: [`notes/`](notes/)
+> - Video: [[VIDEO_URL]]
+>
+> Reproduce with `SEED=12345 ROWS=50 PRESET=medium make fight`. The kit's own README follows.
+
 ⭐️ Before you start, please star the Otari repo, it helps: https://github.com/mozilla-ai/otari ⭐️
 
 📝 Register for the jam on DoraHacks: https://dorahacks.io/hackathon/mozilla-jam-sesh-1/detail 📝
