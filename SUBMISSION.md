@@ -21,13 +21,24 @@ The scored config (`ROWS=50 PRESET=medium`) on seed 12345, then a second seed (1
 - **clean** (1 row per request) returns the whole row, cleaned with the generator's public knowledge: the 31 vendors and their categories, the category synonyms, the seven date formats and seven amount formats, the amount/category swap, note spacing and quotes, and a few case examples.
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false}}}%%
 flowchart LR
-  gate["gate<br/>10 rows per request<br/>marks every row drop"] --> split{"split<br/>route on id"}
-  split -- "empty id" --> junk["junk<br/>20 rows per request<br/>marks junk for removal"]
-  split -- "every other row" --> clean["clean<br/>1 row per request<br/>returns the whole row"]
+  gate["gate
+  10 rows each
+  every row: drop"] --> split{"split
+  route on id"}
+  split -- "empty id" --> junk["junk
+  20 rows each
+  marks junk"]
+  split -- "every other row" --> clean["clean
+  1 row each
+  whole row back"]
   junk --> out["cleaned CSV"]
   clean --> out
-  rule["referee drop rule, after every stage:<br/>removes flagged junk and extra copies,<br/>keeps the last copy of each id"] -.- out
+  rule["referee rule
+  drops junk and
+  extra copies,
+  keeps last copy"] -.- out
 ```
 
 **Which stage made the difference.** I changed one thing at a time and kept every run. These runs use a small development harness that calls the referee's own dataset, pipeline and grader functions and sends the same requests to Ollama directly (CPU-only machine, same seeds for stock and team). The official numbers are the fight cards in section 1; every development run, with its team file and prompts, is in [`notes/`](notes/).
