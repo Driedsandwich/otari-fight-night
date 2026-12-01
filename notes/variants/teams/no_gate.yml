@@ -1,0 +1,21 @@
+# route-and-repair with the gate stage taken out: the same split, junk and clean stages, batch
+# sizes and prompt files (the submitted prompts/junk.md and prompts/clean.md). Run on the ten
+# development seeds to show what the gate changes (runs 35 to 44 in notes/README.md).
+name: no-gate
+stages:
+  - name: split
+    type: route
+    by: id
+    to:
+      "": junk
+      "*": clean
+  - name: junk
+    type: map
+    model: qwen2.5:3b
+    batch: 20
+    prompt: ../../../prompts/junk.md
+  - name: clean
+    type: map
+    model: qwen2.5:3b
+    batch: 1
+    prompt: ../../../prompts/clean.md

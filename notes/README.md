@@ -13,7 +13,10 @@ numbers are the fight cards in [`../card/`](../card/); everything here is suppor
   (50) and preset (medium).
 - Run it from the root of a kit clone:
   `uv run python notes/harness.py --team team.yml --team notes/variants/teams/x_gate_full3_b1.yml --seeds 777,12345 --rows 50 --out results.jsonl`
-- [`runs.jsonl`](runs.jsonl) has every run, including per-column and per-stage numbers.
+- [`runs.jsonl`](runs.jsonl) has every run, including per-column and per-stage numbers. Its `file`
+  field is the path on the machine that ran it: `final/team.yml` is the submitted
+  [`team.yml`](../team.yml), and `final/ablation-no-gate.yml` is
+  [`variants/teams/no_gate.yml`](variants/teams/no_gate.yml) (only its comment and prompt paths differ).
 - [`variants/`](variants/) holds each team file and prompt in its last version. The submitted
   team is `x_gate10_route_full5_b1` under its final name: the same stages and batch sizes,
   and its three prompts are byte-identical to `gate.md`, `junk.md` and `clean.md`.
@@ -32,6 +35,32 @@ The final team on seeds it was tuned on (2026, 4242, 12345, 777, 101): +40.2, +3
 +30.5, +23.2. With the team frozen, on seeds not used for tuning (1 to 5): +26.0, +21.1, +23.7, +34.3, +45.0
 (seeds 2 to 5 alone: mean +31.0; seed 1 is the seed of the kit's public 20-row sample, which both
 teams see).
+
+## What the gate is worth
+
+The submitted team with the gate stage taken out ([`no_gate`](variants/teams/no_gate.yml): the same
+split, junk and clean stages, batch sizes and prompt files), one run on each of the same ten seeds
+(runs 35 to 44). "With gate" is the final team's run on that seed (runs 25 to 34).
+
+| Seed | With gate | Without gate | Gate minus no gate (points) | Extra copies kept (with / without) | Broken cells (with / without) |
+|---|---|---|---|---|---|
+| 12345 | 95.1% | 90.1% | +5.0 | 0 / 3 | 0 / 0 |
+| 777 | 97.6% | 97.6% | +0.0 | 0 / 1 | 0 / 0 |
+| 2026 | 89.2% | 77.5% | +11.7 | 0 / 4 | 1 / 1 |
+| 4242 | 86.0% | 76.3% | +9.7 | 0 / 3 | 0 / 0 |
+| 101 | 81.7% | 84.1% | −2.4 | 0 / 1 | 3 / 1 |
+| 1 | 90.4% | 87.7% | +2.7 | 0 / 1 | 0 / 0 |
+| 2 | 92.2% | 81.1% | +11.1 | 0 / 5 | 0 / 1 |
+| 3 | 87.6% | 80.4% | +7.2 | 0 / 4 | 4 / 1 |
+| 4 | 90.9% | 84.8% | +6.1 | 0 / 2 | 1 / 1 |
+| 5 | 92.3% | 82.4% | +9.9 | 0 / 5 | 1 / 0 |
+| Mean / total | 90.3% | 84.2% | +6.1 | 0 / 29 | 10 / 5 |
+
+The gate was ahead on eight seeds, level on 777 and behind on 101. Without it, extra copies of an id
+stayed in every run, and the referee scores none of the repairs on an id that keeps an extra copy.
+The gate did not lower broken cells (10 with it, 5 without). Without the gate, junk received 1 to 5
+empty-id rows per run and none of them stayed. One run per seed for each version; seconds are not
+compared.
 
 ## Every run, in order
 
@@ -71,3 +100,13 @@ teams see).
 | 32 | **route-and-repair** (`../team.yml`) | gate b10 `gate.md` → split (route on `id`) → junk b20 `junk.md` → clean b1 `clean.md` | 3 | 63.9% | 87.6% | +23.7 | 4 | 1192 | 56 |
 | 33 | **route-and-repair** (`../team.yml`) | gate b10 `gate.md` → split (route on `id`) → junk b20 `junk.md` → clean b1 `clean.md` | 4 | 56.6% | 90.9% | +34.3 | 1 | 1195 | 56 |
 | 34 | **route-and-repair** (`../team.yml`) | gate b10 `gate.md` → split (route on `id`) → junk b20 `junk.md` → clean b1 `clean.md` | 5 | 47.3% | 92.3% | +45.0 | 1 | 1241 | 57 |
+| 35 | [`no_gate`](variants/teams/no_gate.yml) | split (route on `id`) → junk b20 `junk.md` → clean b1 `clean.md` | 12345 | 40.7% | 90.1% | +49.4 | 0 | 1041 | 56 |
+| 36 | [`no_gate`](variants/teams/no_gate.yml) | split (route on `id`) → junk b20 `junk.md` → clean b1 `clean.md` | 777 | 67.1% | 97.6% | +30.5 | 0 | 955 | 58 |
+| 37 | [`no_gate`](variants/teams/no_gate.yml) | split (route on `id`) → junk b20 `junk.md` → clean b1 `clean.md` | 2026 | 49.0% | 77.5% | +28.5 | 1 | 3399 | 59 |
+| 38 | [`no_gate`](variants/teams/no_gate.yml) | split (route on `id`) → junk b20 `junk.md` → clean b1 `clean.md` | 4242 | 55.9% | 76.3% | +20.4 | 0 | 741 | 56 |
+| 39 | [`no_gate`](variants/teams/no_gate.yml) | split (route on `id`) → junk b20 `junk.md` → clean b1 `clean.md` | 101 | 58.5% | 84.1% | +25.6 | 1 | 732 | 57 |
+| 40 | [`no_gate`](variants/teams/no_gate.yml) | split (route on `id`) → junk b20 `junk.md` → clean b1 `clean.md` | 1 | 64.4% | 87.7% | +23.3 | 0 | 697 | 55 |
+| 41 | [`no_gate`](variants/teams/no_gate.yml) | split (route on `id`) → junk b20 `junk.md` → clean b1 `clean.md` | 2 | 71.1% | 81.1% | +10.0 | 1 | 746 | 59 |
+| 42 | [`no_gate`](variants/teams/no_gate.yml) | split (route on `id`) → junk b20 `junk.md` → clean b1 `clean.md` | 3 | 63.9% | 80.4% | +16.5 | 1 | 751 | 57 |
+| 43 | [`no_gate`](variants/teams/no_gate.yml) | split (route on `id`) → junk b20 `junk.md` → clean b1 `clean.md` | 4 | 56.6% | 84.8% | +28.2 | 1 | 697 | 55 |
+| 44 | [`no_gate`](variants/teams/no_gate.yml) | split (route on `id`) → junk b20 `junk.md` → clean b1 `clean.md` | 5 | 47.3% | 82.4% | +35.1 | 0 | 769 | 60 |
