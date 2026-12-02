@@ -99,6 +99,8 @@ These shares measure cost, not quality: to see whether a stage earns its place, 
 | Request seconds | 179.9 | 176.9 |
 | Requests served locally | 100% | 100% |
 
+**Why the seed-12345 gap is wider than in development.** My team's net repair on the card (92.6%) is close to its development run on the same seed (95.1%). Stock is what moved: 22.2% on this Mac, with 25 clean cells broken, against 40.7% on the CPU-only development machine. An earlier stock run on this Mac through the development harness, on the same seed, also gave 22.2% and 25 broken cells. So most of the difference between +70.4 here and +54.4 in development is on stock's side. Seed 1470 was never used in development, and there the team leads by +39.6.
+
 ## 2. Team
 
 **route-and-repair**: one `qwen2.5:3b` (1.93 GB), four stages, and the referee's own drop rule.
@@ -154,7 +156,7 @@ flowchart LR
 
 **Where the remaining misses are.** Across the ten development seeds, 87 cells stay wrong; 39 are categories, most of them a synonym left in place. The next step I would take is a route on the exact vendor name to a stage that writes only the category: replaying that lookup on the saved outputs fixes 36 of the 39 and breaks none (a lookup check on saved outputs, not a model run).
 
-**Pound for pound:** stock and my team run the same 1.93 GB model. On the seed-12345 card my team scores 48.0 net repair per GB against stock's 11.5. The price of cleaning one row per request is the number of requests and the prompt tokens: 56 requests against stock's 12, and 104,524 prompt tokens against 17,576 in Otari's usage table. Request seconds came out about the same on this card (182.9 against 182.9), because each one-row request is short (Otari's average gateway latency: 3.2 s for my team's requests, 15.1 s for stock's ten-row requests).
+**Pound for pound:** stock and my team run the same 1.93 GB model. On the seed-12345 card my team scores 48.0 net repair per GB against stock's 11.5. The price of cleaning one row per request is the number of requests and the prompt tokens: 56 requests against stock's 12, and 104,524 prompt tokens against 17,576 in Otari's usage table. Request seconds were the same on this card, 182.9 for each team: in mine the gate's 6 requests took 91.0 s and the clean stage's 50 one-row requests took 91.9 s, while stock's 12 ten-row requests took 182.9 s. So for the same request seconds and the same weights, my team gets about four times stock's net repair per GB.
 
 ## 3. Feedback (the friction log)
 

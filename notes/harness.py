@@ -1,4 +1,4 @@
-"""X1470 dev harness: run team files through the kit's own pipeline and grader, calling Ollama
+"""Development harness: run team files through the kit's own pipeline and grader, calling Ollama
 directly (no Otari). For tuning only; real fight cards come from `make fight` on the kit.
 
 Run from the kit clone root (so data/sample.csv resolves):
