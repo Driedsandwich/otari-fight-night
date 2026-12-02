@@ -94,7 +94,7 @@ These shares measure cost, not quality: to see whether a stage earns its place, 
 |---|---:|---:|
 | Net repair | 55.7% | 95.3% |
 | Delta vs stock (points) | — | +39.6 |
-| Broken cells | 12 | 0 |
+| Clean cells broken | 12 | 0 |
 | Requests | 12 | 56 |
 | Request seconds | 179.9 | 176.9 |
 | Requests served locally | 100% | 100% |
@@ -109,7 +109,7 @@ These shares measure cost, not quality: to see whether a stage earns its place, 
 
 - **gate** (10 rows per request) marks every row `"drop": true`. The referee removes only empty-id rows and extra copies of an id, and always keeps one copy of every real id, so this is a safe duplicate pass: the model never has to decide what a duplicate is.
 - **split** (a route on `id`) sends empty-id rows to **junk**, which marks them for removal, and every real row to **clean**. Junk is a safety net: the gate's flags already remove empty-id rows, so junk only gets an empty-id row that came through the gate without its flag.
-- **clean** (1 row per request) returns the whole row, cleaned with the generator's public knowledge: the 31 vendors and their categories, the category synonyms, the seven date formats and seven amount formats, the amount/category swap, note spacing and quotes, and a few case examples.
+- **clean** (1 row per request) returns the whole row, cleaned with what the kit's public data generator (`fightnight/corrupt.py`) shows: the 31 vendors and their categories, the category synonyms, the seven date formats and seven amount formats, the amount/category swap, note spacing and quotes, and a few case examples.
 
 ```mermaid
 %%{init: {"flowchart": {"htmlLabels": false}}}%%
@@ -148,9 +148,9 @@ flowchart LR
 2. **Case examples.** On seed 777, 7 of the 8 category misses and 2 of the 3 vendor misses left at that point were capital letters only (`Dining`, `RENT`). Two lines of case examples raised the category repair rate from 66.7% to 83.3% there, and from 67.9% to 82.1% on seed 12345.
 3. **The junk route.** With the gate and clean alone, three empty-id rows on seed 12345 came through the gate without their drop flags and stayed, and each kept junk row costs five cells. With empty ids routed to a small junk stage whose only job is to mark them, those three rows went to junk and were removed: 15 broken cells became 0. In the ten development runs of the final version junk got no rows and made no model calls.
 
-**Does the gap hold?** These are development runs (the official cards are in section 1). I tuned the prompts on five seeds (2026, 4242, 12345, 777, 101), where the final team scores +40.2, +30.1, +54.4, +30.5 and +23.2 over stock (mean +35.7). Then I froze the submitted team (the same stages and prompt files) and ran it on five seeds I had not used for tuning (1 to 5): +26.0, +21.1, +23.7, +34.3 and +45.0, a mean of +30.0 and a lowest of +21.1 (seeds 2 to 5 alone: mean +31.0; the kit's public 20-row sample, which both teams see, comes from seed 1). Across all ten seeds the team beats stock every time, with 90.3% net repair on average. Against the previous version (gate of 20 rows, no synonym table), on the four seeds both were run on, the mean went from +33.4 to +37.1 and the lowest from +21.1 to +23.2.
+**Does the gap hold?** These are development runs (the official cards are in section 1). I tuned the prompts on five seeds (2026, 4242, 12345, 777, 101), where the final team scores +40.2, +30.1, +54.4, +30.5 and +23.2 over stock (mean +35.7). Then I froze the submitted team (the same stages and prompt files) and ran it on five seeds I had not used for tuning (1 to 5): +26.0, +21.1, +23.7, +34.3 and +45.0, a mean of +30.0 and a lowest of +21.1 (seeds 2 to 5 alone: mean +31.0; the kit's public 20-row sample, which both teams see, comes from seed 1). Across all ten seeds the team beats stock every time, with 90.3% net repair on average. Against the previous version (gate of 20 rows, no synonym table), on the four seeds both were run on (2026, 12345, 777, 101), the mean went from +33.4 to +37.1 and the lowest from +21.1 to +23.2.
 
-**What the gate is worth.** I also ran the submitted team with the gate stage taken out (the same split, junk and clean stages, batch sizes and prompt files), once on each of the same ten seeds. Without the gate, 1 to 5 extra copies of an id stayed in every run (29 in all, none with the gate), and the referee scores none of the repairs on an id that keeps an extra copy. Net repair was lower on eight seeds, level on one (777) and higher on one (101, by 2.4 points): 6.1 points lower on average. The gate did not lower broken cells (10 with it, 5 without, over the ten runs). Without the gate, junk received 1 to 5 empty-id rows per run and none of them stayed. The table is in [`notes/`](notes/README.md).
+**What the gate is worth.** I also ran the submitted team with the gate stage taken out (the same split, junk and clean stages, batch sizes and prompt files), once on each of the same ten seeds. Without the gate, 1 to 5 extra copies of an id stayed in every run (29 in all, none with the gate), and the referee scores none of the repairs on an id that keeps an extra copy. Net repair was lower on eight seeds, level on one (777) and higher on one (101, by 2.4 points): 6.1 points lower on average. With the gate, broken cells were higher, not lower: 10 over the ten runs, against 5 without it. Without the gate, junk received 1 to 5 empty-id rows per run and none of them stayed. The table is in [`notes/`](notes/README.md).
 
 **What did not help:** splitting the clean step in two (dates and amounts, then vendors, categories and notes) broke 22 cells and fell from +23.5 (the same gate with one batch-5 clean stage, run 5 in `notes/`) to +1.3 on seed 12345; a separate vendor/category stage after clean broke 11 cells and took seed 777 from +16.4 to 0.0; `qwen2.5:1.5b` in place of the 3B model roughly halves the weights but fell from +23.5 to +3.7 on seed 12345 (categories at 17.9%).
 
