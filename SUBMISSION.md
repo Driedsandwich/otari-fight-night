@@ -4,7 +4,7 @@
 
 The scored config (`ROWS=50 PRESET=medium`) on seed 12345, then a second seed (1470) to show the delta holds. I chose both seeds before either fight ran. The card files and the per-request log of both fights are in [`card/`](card/).
 
-### Seed 12345: the scored card
+### Seed 12345: the card I submit
 
 **route-and-repair** beat the stock team by **+70.4 points**: net repair 92.6% vs 22.2% on 50 rows (58 messy, 81 problems), preset `medium`. Generated 2026-12-02T02:38:28+00:00.
 
@@ -134,7 +134,7 @@ flowchart LR
 
 **Reading the card.** The line "Real rows a model tried to delete (refused)" is large for my team by design: the gate flags every row, and the referee refuses the flag on each unique row and keeps it. Some clean answers carry a drop flag too (21 to 30 in each development run of the final team, against 36 to 47 from the gate), and the referee refuses those as well. A refused flag costs no cell.
 
-**Which stage made the difference.** I changed one thing at a time and kept every run. These runs use a small development harness that calls the referee's own dataset, pipeline and grader functions and sends the same requests to Ollama directly (CPU-only machine, so a 900 s request timeout instead of the official 120 s; same seeds for stock and team). The official numbers are the fight cards in section 1; every development run, with its team file and prompts, is in [`notes/`](notes/).
+**Which stage made the difference.** I changed one thing at a time and kept every run. These runs use a small development harness that calls the referee's own dataset, pipeline and grader functions and sends the same requests to Ollama directly (CPU-only machine, so a 900 s request timeout instead of the official 120 s; same seeds for stock and team). The fight cards in section 1 come from the kit's own `make fight`; every development run, with its team file and prompts, is in [`notes/`](notes/).
 
 | Change (one at a time) | Seed | Delta vs stock before → after | Broken cells |
 |---|---|---|---|

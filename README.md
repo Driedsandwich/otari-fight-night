@@ -4,7 +4,7 @@
 >
 > - Team: [`team.yml`](team.yml) with [`prompts/gate.md`](prompts/gate.md), [`prompts/junk.md`](prompts/junk.md) and [`prompts/clean.md`](prompts/clean.md)
 > - Write-up, fight card and feedback: [SUBMISSION.md](SUBMISSION.md)
-> - Card files and the per-request log of the scored fights: [`card/`](card/)
+> - Card files and the per-request log of both `make fight` runs: [`card/`](card/)
 > - Every development run, with its team file and prompts: [`notes/`](notes/)
 > - Video: link in [SUBMISSION.md](SUBMISSION.md#4-video) section 4
 >
