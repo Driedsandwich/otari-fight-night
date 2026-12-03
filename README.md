@@ -6,7 +6,7 @@
 > - Write-up, fight card and feedback: [SUBMISSION.md](SUBMISSION.md)
 > - Card files and the per-request log of both `make fight` runs: [`card/`](card/)
 > - Every development run, with its team file and prompts: [`notes/`](notes/)
-> - Video: link in [SUBMISSION.md](SUBMISSION.md#4-video) section 4
+> - Video (1 min 35 s): https://github.com/Driedsandwich/otari-fight-night/releases/download/demo-video/route-and-repair-demo.mp4
 >
 > Reproduce with `SEED=12345 ROWS=50 PRESET=medium make fight`. The kit's own README follows.
 
