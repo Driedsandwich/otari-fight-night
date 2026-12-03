@@ -164,6 +164,10 @@ Specific beats polite.
 
 **Where did setup or the fight slow you down or break?** Steps to reproduce if you can.
 
+**My answer:** The one real wait was the machine. My 16 GB Mac ran short of memory and disk, so the scored fights had to wait for a restart. Apart from that I hit little friction myself, because an AI coding agent did the setup and ran the fights.
+
+*Details from the AI agent's run notes:*
+
 1. **A repo made with "Use this template" fails `check-card`, even though the referee code is identical.** Steps: create a repo from the template, clone it, run `git log -1 --format=%h -- fightnight`. It returns the template's new root commit, and the card records that as the referee commit. In a clone of upstream, `git merge-base --is-ancestor <that commit> origin/main` exits 1, so the card check reports "referee commit … is not on origin/main". The `fightnight/` files themselves do not differ from upstream. Workaround: run the fights in a plain clone of upstream and copy only `team.yml`, the prompts and `SUBMISSION.md` into the entry repo.
 2. **Docker without Docker Desktop on macOS.** colima with Homebrew's `docker` and `docker-compose` works, but with `DOCKER_CONFIG` pointing at a separate config folder (to find the compose plugin), `docker compose up -d` failed with "failed to connect to the docker API at unix:///var/run/docker.sock". Setting `DOCKER_HOST=unix://$HOME/.colima/default/docker.sock` fixed it. One line about colima in the README would save that step.
 3. **16 GB is tight when other work is open.** One `ROWS=20` fight on a 16 GB Mac with other work running pushed swap from 13.4 to 18.2 GB and free disk from 6.8 to 0.5 GB (colima VM plus the 1.93 GB model). After a restart, both scored fights ran cleanly. "16 GB: two 3B" reads as a machine doing nothing else.
@@ -172,6 +176,10 @@ Specific beats polite.
 
 **What did you look for in Otari (dashboard, logs, config) and not find?**
 
+**My answer:** I did not open the dashboard myself, so nothing was missing from my side. The one thing I would want is a way to jump from a failed request in the fight log straight to that request in Otari.
+
+*Details from the AI agent's run notes:*
+
 1. **Usage per stage.** The card's Otari table is per team key only (requests, errors, tokens, latency, cost). The per-stage table (gate, junk, clean) comes from the referee's own counters, not from Otari. Otari 0.54.0 supports request tags, but the kit does not tag requests by stage, so Otari cannot show what the gate cost against the clean stage. Tagging each request with team and stage would make Otari the one source for both tables.
 2. **A link from a logged request to Otari.** Otari returns an `Otari-Request-ID` header, and the dashboard can open one request by that ID, but the kit does not write the ID into `fight-log.jsonl`. A bad row in the log cannot be followed to its request in Otari.
 3. **The timeout on the card.** The card's reproduce line has no `TIMEOUT_SECONDS`, so when a stock timeout decides whether the card passes, the card alone does not say under what timeout it ran.
@@ -179,11 +187,15 @@ Specific beats polite.
 
 **Would you put Otari in front of your own local models after this? Why or why not?**
 
+**My answer:** Yes. Otari counts usage per key, and its answers show which provider served each request, so I have a record that everything ran locally.
+
+*Details from the AI agent's run notes:*
+
 Yes, for local models. One gateway gave each team its own key, so stock and my team were counted separately without any code of mine. The provider header Otari puts on each answer is what proves "100% local" on the card, which is better evidence than my own logging. Otari can also cap tokens and requests on a key even when the model costs nothing, and it has failover between providers, which the kit does not use but which I would want with more than one machine.
 
 What I would do differently: my 44 development runs called Ollama directly, because the development harness needed a much longer timeout on a CPU-only machine. Only the scored fights went through Otari. Next time I would route development through Otari too, so every run gets the same usage numbers.
 
-*These three answers were written by the AI coding agent that ran my setup and fights, from its own logs and from reading the kit and the Otari 0.54.0 source and docs. I am submitting them as my friction log.*
+*Under each question, the first answer is mine. The details under it were written by the AI coding agent that ran my setup and fights, from its own logs and from reading the kit and the Otari 0.54.0 source and docs.*
 
 ## 4. Video
 
