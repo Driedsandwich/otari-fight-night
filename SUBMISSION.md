@@ -199,6 +199,8 @@ Specific beats polite.
 
 ## 4. Video
 
-Demo video (1 min 35 s, screen recording with my own voice and English captions): https://github.com/Driedsandwich/otari-fight-night/releases/download/demo-video/route-and-repair-demo.mp4
+Demo video (1 min 35 s, screen recording with my own voice and English captions): https://youtu.be/aYHWC8xDP2U
+
+The same file as an MP4: https://github.com/Driedsandwich/otari-fight-night/releases/download/demo-video/route-and-repair-demo.mp4
 
 It shows `make fight` running (recorded earlier, played back at 3x), the fight card for seed 12345, and what I changed in `team.yml` and why.
