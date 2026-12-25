@@ -3,7 +3,10 @@
 - **Ollama is not answering**: start it. `ollama serve` or open the app.
 - **Otari cannot reach Ollama (preflight fails with 424 or a connection error) on Linux**: Ollama
   listens on 127.0.0.1 by default, which the container cannot see. Run it with
-  `OLLAMA_HOST=0.0.0.0 ollama serve` (or set that in the systemd unit). Compose maps
+  `OLLAMA_HOST=0.0.0.0 ollama serve` (or set that in the systemd unit). Ollama's local API has no
+  authentication, so anyone who can reach port 11434 on this machine can then use it: on a shared
+  network, block that port from other machines (Otari's container still needs it) and undo the
+  change after the fight. Compose maps
   `host.docker.internal` to the host for you. Moved Ollama to another port? Change both
   `OLLAMA_URL` and `OLLAMA_URL_FROM_DOCKER` in `.env`.
 - **Port 8000 is already in use** (`docker compose up` fails with "port is already allocated"
