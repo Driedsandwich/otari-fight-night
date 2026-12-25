@@ -12,9 +12,9 @@
 
 ⭐️ Before you start, please star the Otari repo, it helps: https://github.com/mozilla-ai/otari ⭐️
 
-📝 Register for the jam on DoraHacks: https://dorahacks.io/hackathon/mozilla-jam-sesh-1/detail 📝
+📝 Entries for the jam on DoraHacks were due December 2, 2026: https://dorahacks.io/hackathon/mozilla-jam-sesh-1/detail 📝
 
-💬 Then join the Mozilla OSAI Discord through this link: https://discord.gg/TqvzGH9mwz. It gives you the `devs-wilding` role, which is how we reach entrants with updates, answers and results. 💬
+💬 Join the Mozilla OSAI Discord through this link: https://discord.gg/TqvzGH9mwz. It gives you the `devs-wilding` role, which is how we reach entrants with updates, answers and results. 💬
 
 Two teams of local models. One messy spreadsheet. One gateway. Whose team cleans it best on your machine?
 
@@ -29,7 +29,7 @@ prompts. The referee (a Python script in this repo) generates a deliberately ter
 *stock team* (`teams/stock.yml`, the fixed pipeline everyone is measured against) and then yours on
 the same file and the same hardware, and grades both. Edit `team.yml` and its prompts until yours
 beats the stock team by as much as you can, then submit the fight card that shows it.
-The jam runs online from November 25 to December 2, 2026, 11:59 PM ET, for one $100 prize ([details below](#submit)).
+The jam ran online from November 25 to December 2, 2026, 11:59 PM ET, for one $100 prize ([details below](#submit)).
 
 Bring your coding agent. It will read [AGENTS.md](AGENTS.md), which says what it may edit and what
 gets you disqualified. The fight itself stays local: every model call goes through Otari on your
@@ -111,8 +111,11 @@ uv run fight.py
 - `runs/<timestamp>/`: every fight saved whole (card, log, data, and a copy of both teams' YAML
   and prompts), so editing `team.yml` never loses a result. Compare two on the same seed with
   `uv run fight.py compare runs/<before> runs/<after>`: change in net repair, broken cells, time,
-  requests and tokens. Try `TEAM=teams/no-verifier.yml` against the starter to see whether the
-  check stage earns its time ([one measured pair](examples/verifier-comparison.md)). Runs stay
+  requests and tokens. This entry's `team.yml` has no check stage, so
+  `teams/no-verifier.yml` is not a variant of it: it is left over from the kit's original starter,
+  with the check stage removed. It now loads this entry's rewritten `prompts/clean.md`, so it no
+  longer reproduces the [one measured pair](examples/verifier-comparison.md), which used the kit's
+  original prompt. Runs stay
   until you delete them; `make reset` keeps them.
 - The Otari dashboard at http://localhost:8000 with one API key per team. Sign in with the admin
   key from `make keys`.
@@ -120,7 +123,8 @@ uv run fight.py
 ## The one lever: `team.yml`
 
 Rows flow through stages in order. Four stage types, no code. The shipped `team.yml` is the
-stock team with batches of 5 instead of 10, which on the reference machine was enough to win.
+route-and-repair entry from the top of this page. The kit's original starter was the stock team with
+batches of 5 instead of 10, which on the reference machine was enough to win.
 A bigger example, `teams/triage-and-route.yml`, sorts rows by what is wrong with them and sends
 each kind to a specialist:
 
@@ -190,7 +194,10 @@ during a fight, so pick a set that fits your RAM.
 make clean FILE=~/Downloads/bank-export.csv
 ```
 
-Runs your team on any CSV and writes `bank-export.clean.csv` beside it. No grading, no golden
+Runs your team on any CSV and writes `bank-export.clean.csv` beside it. The shipped prompts fit only
+the jam's synthetic data: they tell the model to set every year to 2026 and every vendor to one of
+31 made-up names, so rewrite `prompts/` before using real records. If your file already has an `id`
+column, a row with data can be removed when its id is empty or repeated. No grading, no golden
 file. This is the tool you keep after the fight. Without an id column the referee assigns ids on
 the way in, so models may remove exact duplicate rows, repeated header rows and empty rows, and
 nothing else: a row with data in it is never deleted on a model's say-so. Prompts that know about dates, vendors and
@@ -267,8 +274,8 @@ Out of 100, scored from the card, the team file, the log and your write-up:
 To be eligible: every request served locally (the card must show 100%), plain public Ollama tags,
 a team that fits in 16 GB, `PRESET=medium` and `ROWS=50`, the official stock sha256
 `13571dac3037` on your card, and a clean answer-key check. The scoring seed is never published;
-top entries are rerun on it on a 16 GB machine, and the rerun is what counts. The winner is announced on the
-Mozilla OSAI livestream on December 8, where the winning team runs live.
+top entries are rerun on it on a 16 GB machine, and the rerun is what counts. The winner was to be announced on the
+Mozilla OSAI livestream on December 8, 2026, where the winning team would run live.
 
 ## Stretch goals
 
@@ -287,7 +294,7 @@ opens things up to remote models.
 
 ## Submit
 
-The deadline is December 2, 2026, 11:59 PM ET. Submit on
+The deadline was December 2, 2026, 11:59 PM ET. Entries were submitted on
 [DoraHacks](https://dorahacks.io/hackathon/mozilla-jam-sesh-1/detail):
 
 1. A link to your public GitHub repo, made from this template, with your `team.yml`, every prompt
